@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Very Serious Sliders</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 30px;
+  }
+
+  h1 {
+    animation: wiggle 0.4s infinite;
+  }
+
+  @keyframes wiggle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(1deg); }
+    75% { transform: rotate(-1deg); }
+  }
+
+  .slider-box {
+    background: #222;
+    padding: 20px;
+    margin: 20px auto;
+    width: 300px;
+    border-radius: 12px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+  }
+
+  .emoji {
+    font-size: 60px;
+    transition: transform 0.2s;
+  }
+
+  #panic {
+    position: relative;
+    font-size: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🎚️ Extremely Important Sliders</h1>
+
+<!-- Slider 1 -->
+<div class="slider-box">
+  <p>😐 Mood Slider</p>
+  <input type="range" min="0" max="4" value="2" id="mood">
+  <div class="emoji" id="face">😐</div>
+</div>
+
+<!-- Slider 2 -->
+<div class="slider-box">
+  <p>🔊 Useless Volume</p>
+  <input type="range" min="0" max="100" value="50" id="volume">
+  <p id="volumeText">Volume: 50%</p>
+</div>
+
+<!-- Slider 3 -->
+<div class="slider-box">
+  <p>🔥 Panic Level</p>
+  <input type="range" min="0" max="10" value="0" id="panicSlider">
+  <div id="panic">Everything is fine.</div>
+</div>
+
+<script>
+  // Mood slider
+  const moods = ["😭", "🙁", "😐", "🙂", "😂"];
+  const moodSlider = document.getElementById("mood");
+  const face = document.getElementById("face");
+
+  moodSlider.oninput = () => {
+    face.textContent = moods[moodSlider.value];
+    face.style.transform = "scale(" + (1 + moodSlider.value * 0.2) + ")";
+  };
+
+  // Fake volume slider
+  const volume = document.getElementById("volume");
+  const volumeText = document.getElementById("volumeText");
+
+  volume.oninput = () => {
+    volumeText.textContent = "Volume: " + volume.value + "%";
+    document.body.style.background =
+      `rgb(${volume.value * 2}, 20, 20)`;
+  };
+
+  // Panic slider
+  const panicSlider = document.getElementById("panicSlider");
+  const panicText = document.getElementById("panic");
+
+  panicSlider.oninput = () => {
+    if (panicSlider.value < 4) {
+      panicText.textContent = "Everything is fine 🙂";
+    } else if (panicSlider.value < 8) {
+      panicText.textContent = "Uh oh...";
+    } else {
+      panicText.textContent = "🚨 PANIC MODE 🚨";
+      panicText.style.animation = "wiggle 0.1s infinite";
+    }
+  };
+</script>
+
+</body>
+</html>
